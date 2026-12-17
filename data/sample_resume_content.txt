@@ -1,0 +1,20 @@
+SAMPLE RESUME CONTENT (copy into a document and export as PDF for testing)
+
+Alex Student
+Email: alex@example.com
+
+SUMMARY
+Computer Science student interested in Python development and machine learning.
+
+EDUCATION
+B.Tech in Computer Science, Example University
+
+SKILLS
+Python, Flask, SQL, HTML, CSS, JavaScript, machine learning, pandas, NumPy, Git
+
+PROJECTS
+Built a student result management project using Python and SQL.
+Created a basic machine learning classification project using scikit-learn.
+
+EXPERIENCE
+Completed a software development internship.
