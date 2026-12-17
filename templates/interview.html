@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Mock Interview | CareerAI{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">INTERVIEW PRACTICE</span><h1>AI-style mock interview</h1><p>Select a job role and answer five practice questions.</p></div>
+<div class="panel p-4 mb-4">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    <label class="form-label fw-semibold" for="role">Choose target role</label>
+    <select class="form-select mb-3" name="role" id="role" required>
+      <option value="">Select a role</option>
+      {% for role in roles %}<option value="{{ role }}" {% if selected_role == role %}selected{% endif %}>{{ role }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-primary" name="action" value="load" type="submit">Load interview questions</button>
+  </form>
+  {% if questions %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+      <input type="hidden" name="role" value="{{ selected_role }}">
+      <h5 class="mt-4">{{ selected_role }} interview questions</h5>
+      {% for question in questions %}
+      <div class="question-block"><label class="form-label fw-semibold">{{ loop.index }}. {{ question.q }}</label><textarea class="form-control" name="answer_{{ loop.index0 }}" rows="3" maxlength="4000" placeholder="Write your answer here...">{{ request.form.get('answer_' ~ loop.index0, '') }}</textarea></div>
+      {% endfor %}
+      <button class="btn btn-primary mt-3" name="action" value="evaluate" type="submit">Evaluate my answers</button>
+    </form>
+  {% endif %}
+</div>
+{% if evaluation %}
+<div class="panel p-4">
+  <h3>Practice feedback: {{ evaluation.score }}/100</h3>
+  <p class="text-secondary">This score measures presence of selected concepts/keywords only. It does not judge correctness, clarity or communication quality.</p>
+  {% for item in evaluation.results %}
+  <div class="job-row">
+    <strong>{{ item.question }}</strong>
+    <div class="d-flex justify-content-between mt-2"><span class="text-secondary small">Concept coverage</span><strong>{{ item.score }}/20</strong></div>
+    <div class="progress my-2"><div class="progress-bar" style="width:{{ item.score * 5 }}%"></div></div>
+    <small class="text-secondary">Detected concepts: {{ item.hits|join(", ") if item.hits else "No expected keywords detected" }}</small>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

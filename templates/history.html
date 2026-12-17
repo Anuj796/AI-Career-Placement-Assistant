@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}History | CareerAI{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">YOUR WORKSPACE</span><h1>Analysis history</h1><p>Recent resume analyses for this browser session.</p></div>
+<div class="panel p-3">
+  {% if rows %}
+  <form method="post" action="{{ url_for('clear_history') }}" class="mb-3">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    <button class="btn btn-outline-danger btn-sm" type="submit">Clear my history</button>
+  </form>
+  <div class="table-responsive"><table class="table align-middle"><thead><tr><th>File</th><th>Completeness</th><th>Detected skills</th><th>Date</th></tr></thead><tbody>
+  {% for row in rows %}<tr><td>{{ row.filename }}</td><td><strong>{{ row.resume_score }}/100</strong></td><td>{{ row.skills or "None" }}</td><td>{{ row.created_at[:10] }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="text-secondary mb-0">No analyses yet. <a href="/analyze">Upload your first resume</a>.</p>{% endif %}
+</div>
+{% endblock %}

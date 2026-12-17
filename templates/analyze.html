@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Resume Analyzer | CareerAI{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">RESUME INTELLIGENCE</span><h1>Analyze your resume</h1><p>Upload a text-based PDF. Your PDF is processed on the server and is not saved. Only the filename, detected skills, score and date are retained in your browser-specific history.</p></div>
+<div class="panel p-4">
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    <label class="form-label fw-semibold" for="resume">Choose resume (PDF, maximum 5 MB)</label>
+    <input class="form-control form-control-lg" type="file" id="resume" name="resume" accept=".pdf,application/pdf" required>
+    <div class="form-text mb-3">Use an unencrypted PDF with selectable text (up to 50 pages). Scanned PDFs are not supported.</div>
+    <button class="btn btn-primary btn-lg" type="submit">Analyze resume</button>
+  </form>
+</div>
+<div class="panel p-4 mt-4">
+  <h5>What happens after upload?</h5>
+  <ol class="mb-0"><li>Text is extracted from the PDF.</li><li>Known technical skills are detected.</li><li>A completeness indicator is calculated.</li><li>Job descriptions are compared using TF-IDF and cosine similarity.</li><li>Missing skills and learning suggestions are displayed.</li></ol>
+</div>
+{% endblock %}
