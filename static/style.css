@@ -1,0 +1,18 @@
+:root { --ink:#172033; --muted:#64748b; --line:#e7ebf2; --brand:#4f46e5; }
+body { background:#f5f7fb; color:var(--ink); }
+.navbar-brand { letter-spacing:-.5px; } .brand-dot { color:#a5b4fc; }
+.hero { background:linear-gradient(120deg,#fff 5%,#eef2ff 100%); border:1px solid var(--line); border-radius:24px; }
+.hero-icon { width:150px;height:150px;border-radius:40px;margin:auto;display:grid;place-items:center;font-size:82px;color:#4f46e5;background:linear-gradient(145deg,#e0e7ff,#fff);box-shadow:0 20px 50px #4f46e51a; }
+.eyebrow { color:var(--brand);font-size:.72rem;font-weight:800;letter-spacing:1.5px; }
+.page-heading { margin:12px 0 26px; } .page-heading h1 { font-weight:800;letter-spacing:-1px;margin-top:6px; }
+.page-heading p { color:var(--muted); }
+.panel,.stat-card,.feature-card { background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 22px #17203308; }
+.stat-card { padding:22px;height:100%; } .stat-label { color:var(--muted);font-size:.9rem; } .stat-value { font-size:2.4rem;font-weight:800;margin-top:5px; }
+.feature-card { padding:22px;height:100%; } .feature-card p { color:var(--muted);min-height:48px; } .feature-card a { color:var(--brand);font-weight:700;text-decoration:none; }
+.feature-icon { font-size:30px;margin-bottom:12px; } .skill-chip { display:inline-block;background:#eef2ff;color:#3730a3;padding:6px 11px;border-radius:999px;font-size:.83rem;margin:3px; }
+.job-row { padding:17px 0;border-bottom:1px solid var(--line); } .job-row:last-child { border-bottom:0; }
+.progress { height:9px;background:#edf0f6;border-radius:99px; } .progress-bar { background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:99px; }
+.roadmap-row { display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line); } .roadmap-row:last-child { border:0; }
+.question-block { padding:18px 0;border-bottom:1px solid var(--line); }
+.btn-primary { background:#4f46e5;border-color:#4f46e5; } .btn-primary:hover { background:#4338ca;border-color:#4338ca; }
+@media(max-width:576px){.hero{border-radius:16px}.hero-icon{width:110px;height:110px;font-size:60px}.roadmap-row{align-items:flex-start;flex-direction:column;gap:4px}}
